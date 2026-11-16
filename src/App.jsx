@@ -12,16 +12,16 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* halaman di "/" akan diarahkan ke "/product" */}
-        <Route path="/" element={<Navigate to="/product" replace />} />
+        {/* halaman di "/" akan diarahkan ke "/products" */}
+        <Route path="/" element={<Navigate to="/products" replace />} />
         <Route
-          path="/product"
+          path="/products"
           element={
             <ProductPage products={products} setProducts={setProducts} />
           }
         />
         <Route
-          path="/product/:id"
+          path="/products/:id"
           element={
             <ProductDetailPage products={products} setProducts={setProducts} />
           }

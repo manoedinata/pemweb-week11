@@ -14,7 +14,7 @@ function NotFoundPage({
       </p>
       <h1 className="not-found-title">Halaman Tidak Ditemukan</h1>
       <p className="not-found-message">{message}</p>
-      <Link to="/product" className="btn btn-primary">
+      <Link to="/products" className="btn btn-primary">
         Kembali ke Beranda
       </Link>
     </main>

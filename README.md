@@ -18,7 +18,7 @@ bun install
 bun run dev
 ```
 
-Buka http://localhost:5173.
+Buka http://localhost:5173/products.
 
 ## Struktur Komponen (Atomic Design)
 

@@ -33,7 +33,7 @@ function ProductDetailPage({ products, setProducts }) {
 
   function handleDelete() {
     // Pindah ke daftar produk dulu agar halaman ini tidak berubah jadi 404 setelah produk dihapus
-    navigate("/product", { replace: true });
+    navigate("/products", { replace: true });
     setProducts(products.filter((item) => item.id !== product.id));
   }
 
@@ -42,7 +42,7 @@ function ProductDetailPage({ products, setProducts }) {
       title="Detail Produk"
       subtitle="Informasi lengkap produk yang dipilih."
       action={
-        <Link to="/product" className="btn btn-outline">
+        <Link to="/products" className="btn btn-outline">
           &larr; Kembali ke Daftar
         </Link>
       }
