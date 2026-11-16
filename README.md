@@ -14,8 +14,8 @@ Tugas 3 — Aplikasi **Manajemen Produk** dengan React (Vite).
 ## Menjalankan
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Buka http://localhost:5173.
