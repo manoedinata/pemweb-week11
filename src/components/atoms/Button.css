@@ -57,3 +57,7 @@
 .btn-danger-outline:hover {
   background: var(--danger-soft);
 }
+
+a.btn {
+  text-decoration: none;
+}
