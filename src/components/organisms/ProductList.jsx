@@ -1,7 +1,7 @@
 import ProductCard from "./ProductCard";
 import "./ProductList.css";
 
-function ProductList({ products, onEdit, onDelete }) {
+function ProductList({ products }) {
   if (products.length === 0) {
     return <p className="product-empty">Produk tidak ditemukan.</p>;
   }
@@ -9,12 +9,7 @@ function ProductList({ products, onEdit, onDelete }) {
   return (
     <div className="product-grid">
       {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
