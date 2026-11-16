@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import Button from '../atoms/Button';
-import FormField from '../molecules/FormField';
-import Modal from '../molecules/Modal';
+import { useState } from "react";
+import Button from "../atoms/Button";
+import FormField from "../molecules/FormField";
+import Modal from "../molecules/Modal";
 
 // Pop-up form untuk menambah produk baru atau mengedit produk yang dipilih.
 // Jika prop `product` diisi, form berjalan dalam mode edit.
 function ProductFormModal({ product, onSubmit, onClose }) {
   const isEdit = Boolean(product);
-  const [name, setName] = useState(product ? product.name : '');
-  const [price, setPrice] = useState(product ? String(product.price) : '');
+  const [name, setName] = useState(product ? product.name : "");
+  const [price, setPrice] = useState(product ? String(product.price) : "");
   const [errors, setErrors] = useState({});
 
   function validate() {
     const newErrors = {};
-    if (name.trim() === '') {
-      newErrors.name = 'Nama produk wajib diisi.';
+    if (name.trim() === "") {
+      newErrors.name = "Nama produk wajib diisi.";
     }
     const priceNumber = Number(price);
-    if (price === '' || !Number.isFinite(priceNumber) || priceNumber <= 0) {
-      newErrors.price = 'Harga harus lebih dari 0.';
+    if (price === "" || !Number.isFinite(priceNumber) || priceNumber <= 0) {
+      newErrors.price = "Harga harus lebih dari 0.";
     }
     return newErrors;
   }
@@ -33,10 +33,14 @@ function ProductFormModal({ product, onSubmit, onClose }) {
   }
 
   return (
-    <Modal title={isEdit ? 'Edit Produk' : 'Tambah Produk'} onClose={onClose}>
-      <h2 className="modal-title">{isEdit ? 'Edit Produk' : 'Tambah Produk'}</h2>
+    <Modal title={isEdit ? "Edit Produk" : "Tambah Produk"} onClose={onClose}>
+      <h2 className="modal-title">
+        {isEdit ? "Edit Produk" : "Tambah Produk"}
+      </h2>
       <p className="modal-subtitle">
-        {isEdit ? 'Perbarui informasi produk yang dipilih.' : 'Masukkan informasi produk baru.'}
+        {isEdit
+          ? "Perbarui informasi produk yang dipilih."
+          : "Masukkan informasi produk baru."}
       </p>
       {isEdit && <p className="modal-subtitle">ID: {product.id}</p>}
 
@@ -67,7 +71,9 @@ function ProductFormModal({ product, onSubmit, onClose }) {
           <Button variant="outline" onClick={onClose}>
             Batal
           </Button>
-          <Button type="submit">{isEdit ? 'Simpan Perubahan' : 'Simpan Produk'}</Button>
+          <Button type="submit">
+            {isEdit ? "Simpan Perubahan" : "Simpan Produk"}
+          </Button>
         </div>
       </form>
     </Modal>

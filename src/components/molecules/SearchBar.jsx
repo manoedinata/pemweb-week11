@@ -1,8 +1,8 @@
-import Icon from '../atoms/Icon';
-import Input from '../atoms/Input';
-import './SearchBar.css';
+import Icon from "../atoms/Icon";
+import Input from "../atoms/Input";
+import "./SearchBar.css";
 
-function SearchBar({ value, onChange, placeholder = 'Cari...' }) {
+function SearchBar({ value, onChange, placeholder = "Cari..." }) {
   return (
     <label className="search-bar">
       <span className="search-icon">

@@ -1,5 +1,5 @@
-import Input from '../atoms/Input';
-import './FormField.css';
+import Input from "../atoms/Input";
+import "./FormField.css";
 
 // Gabungan label + input + teks bantuan/pesan error
 function FormField({ id, label, hint, error, ...inputProps }) {
@@ -12,13 +12,13 @@ function FormField({ id, label, hint, error, ...inputProps }) {
       </label>
       <Input
         id={id}
-        className={error ? 'input-error' : ''}
+        className={error ? "input-error" : ""}
         aria-invalid={Boolean(error)}
         aria-describedby={message ? `${id}-message` : undefined}
         {...inputProps}
       />
       {message && (
-        <p id={`${id}-message`} className={error ? 'form-error' : 'form-hint'}>
+        <p id={`${id}-message`} className={error ? "form-error" : "form-hint"}>
           {message}
         </p>
       )}

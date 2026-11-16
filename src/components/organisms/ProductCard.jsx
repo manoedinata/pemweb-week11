@@ -1,6 +1,6 @@
-import Button from '../atoms/Button';
-import { formatPrice } from '../../utils/formatPrice';
-import './ProductCard.css';
+import Button from "../atoms/Button";
+import { formatPrice } from "../../utils/formatPrice";
+import "./ProductCard.css";
 
 function ProductCard({ product, onEdit, onDelete }) {
   return (

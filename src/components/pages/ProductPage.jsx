@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import Button from '../atoms/Button';
-import Icon from '../atoms/Icon';
-import SearchBar from '../molecules/SearchBar';
-import DeleteProductModal from '../organisms/DeleteProductModal';
-import ProductFormModal from '../organisms/ProductFormModal';
-import ProductList from '../organisms/ProductList';
-import ProductLayout from '../templates/ProductLayout';
-import { initialProducts } from '../../data/products';
+import { useState } from "react";
+import Button from "../atoms/Button";
+import Icon from "../atoms/Icon";
+import SearchBar from "../molecules/SearchBar";
+import DeleteProductModal from "../organisms/DeleteProductModal";
+import ProductFormModal from "../organisms/ProductFormModal";
+import ProductList from "../organisms/ProductList";
+import ProductLayout from "../templates/ProductLayout";
+import { initialProducts } from "../../data/products";
 
 function ProductPage() {
   const [products, setProducts] = useState(initialProducts);
-  const [keyword, setKeyword] = useState('');
+  const [keyword, setKeyword] = useState("");
   // modal: null (tertutup) | { type: 'add' } | { type: 'edit', product } | { type: 'delete', product }
   const [modal, setModal] = useState(null);
 
@@ -23,14 +23,19 @@ function ProductPage() {
   }
 
   function handleAdd(data) {
-    const nextId = products.reduce((max, product) => Math.max(max, product.id), 0) + 1;
+    const nextId =
+      products.reduce((max, product) => Math.max(max, product.id), 0) + 1;
     setProducts([...products, { id: nextId, ...data }]);
     closeModal();
   }
 
   function handleEdit(data) {
     const editedId = modal.product.id;
-    setProducts(products.map((product) => (product.id === editedId ? { ...product, ...data } : product)));
+    setProducts(
+      products.map((product) =>
+        product.id === editedId ? { ...product, ...data } : product,
+      ),
+    );
     closeModal();
   }
 
@@ -44,13 +49,17 @@ function ProductPage() {
       title="Manajemen Produk"
       subtitle="Kelola daftar produk dan harga dalam satu tempat."
       action={
-        <Button onClick={() => setModal({ type: 'add' })}>
+        <Button onClick={() => setModal({ type: "add" })}>
           <Icon name="plus" /> Tambah Produk
         </Button>
       }
       toolbar={
         <>
-          <SearchBar value={keyword} onChange={setKeyword} placeholder="Cari nama produk..." />
+          <SearchBar
+            value={keyword}
+            onChange={setKeyword}
+            placeholder="Cari nama produk..."
+          />
           <span className="product-count">{products.length} produk</span>
         </>
       }
@@ -58,12 +67,14 @@ function ProductPage() {
     >
       <ProductList
         products={filteredProducts}
-        onEdit={(product) => setModal({ type: 'edit', product })}
-        onDelete={(product) => setModal({ type: 'delete', product })}
+        onEdit={(product) => setModal({ type: "edit", product })}
+        onDelete={(product) => setModal({ type: "delete", product })}
       />
 
-      {modal?.type === 'add' && <ProductFormModal onSubmit={handleAdd} onClose={closeModal} />}
-      {modal?.type === 'edit' && (
+      {modal?.type === "add" && (
+        <ProductFormModal onSubmit={handleAdd} onClose={closeModal} />
+      )}
+      {modal?.type === "edit" && (
         <ProductFormModal
           key={modal.product.id}
           product={modal.product}
@@ -71,8 +82,12 @@ function ProductPage() {
           onClose={closeModal}
         />
       )}
-      {modal?.type === 'delete' && (
-        <DeleteProductModal product={modal.product} onConfirm={handleDelete} onClose={closeModal} />
+      {modal?.type === "delete" && (
+        <DeleteProductModal
+          product={modal.product}
+          onConfirm={handleDelete}
+          onClose={closeModal}
+        />
       )}
     </ProductLayout>
   );

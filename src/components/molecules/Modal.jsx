@@ -1,15 +1,15 @@
-import { useEffect } from 'react';
-import Icon from '../atoms/Icon';
-import './Modal.css';
+import { useEffect } from "react";
+import Icon from "../atoms/Icon";
+import "./Modal.css";
 
 // Kerangka pop-up: latar gelap, kotak dialog, dan tombol tutup (X)
-function Modal({ title, onClose, children, className = '' }) {
+function Modal({ title, onClose, children, className = "" }) {
   useEffect(() => {
     function handleKeyDown(event) {
-      if (event.key === 'Escape') onClose();
+      if (event.key === "Escape") onClose();
     }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
   return (
@@ -21,7 +21,12 @@ function Modal({ title, onClose, children, className = '' }) {
         aria-label={title}
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="modal-close" aria-label="Tutup" onClick={onClose}>
+        <button
+          type="button"
+          className="modal-close"
+          aria-label="Tutup"
+          onClick={onClose}
+        >
           <Icon name="close" />
         </button>
         {children}
